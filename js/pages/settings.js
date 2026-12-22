@@ -76,7 +76,7 @@ function securitySection(app) {
   return section(t('set.security'),
     h('div', { class: 'stack sm' },
       h('button', { class: 'btn', onclick: async () => {
-        if (hasPin()) { const ok = await unlockFlow({ allowBiometric: false, cancellable: true }); if (ok !== true) { if (ok === false) app.logout(); return; } }
+        if (hasPin()) { const ok = await unlockFlow({ allowBiometric: false, cancellable: true }); if (ok !== true) { if (ok === false) app.logout({ resetLock: true }); return; } }
         if (await setupFlow({ cancellable: true, title: t('lock.newPin') })) { toast(t('set.pinChanged')); await offerBiometric(store.me.name); store.rerender(); }
       } }, t('set.changePin')),
       bio,

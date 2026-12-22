@@ -1,6 +1,6 @@
 // Service worker minimal : rend l'app installable et démarre vite.
 // Réseau d'abord (pour toujours avoir la dernière version), cache en secours.
-const CACHE = 'vk-v3';
+const CACHE = 'vk-v4';
 
 self.addEventListener('install', (e) => { self.skipWaiting(); });
 self.addEventListener('activate', (e) => {

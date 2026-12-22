@@ -23,14 +23,16 @@ async function requireUnlock() {
     return;
   }
   const ok = await unlockFlow();
-  if (ok === false) { toast(t('app.tooMany')); await logout(); }
+  if (ok === false) { toast(t('app.tooMany')); await logout({ resetLock: true }); }
 }
 async function lock() { if (ready) await requireUnlock(); }
 
-async function logout() {
+async function logout({ resetLock = false } = {}) {
   if (unsubscribe) unsubscribe();
   try { await signOut(); } catch { /* hors ligne : on efface quand même localement */ }
-  clearLock();
+  // Le code et l'empreinte sont un verrou de l'appareil : on les garde à la déconnexion,
+  // sauf après trop d'essais ratés.
+  if (resetLock) clearLock();
   location.hash = '';
   location.reload();
 }
