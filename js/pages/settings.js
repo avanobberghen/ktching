@@ -2,6 +2,7 @@
 import { h, clear, avatarEl, toast, confirmSheet, formSheet, amountShort, money } from '../ui.js';
 import { store, refresh, labelOf } from '../store.js';
 import { t, LANGS, getLang, setLang, locale } from '../i18n.js';
+import { play, unlockAudio, soundEnabled, setSoundEnabled } from '../sound.js';
 import { invite, removeInvite, removeParent } from '../api.js';
 import { childForm, reasonForm, profileForm } from './forms.js';
 import { hasPin, biometricEnabled, biometricSupported, enableBiometric, disableBiometric, unlockFlow, setupFlow, offerBiometric } from '../lock.js';
@@ -89,10 +90,23 @@ function languageSection(app) {
       onclick: () => { setLang(code); app.applyLang(); } }, label))));
 }
 
+function soundSection() {
+  const on = soundEnabled();
+  const seg = h('div', { class: 'segmented' }, [[true, t('set.soundOn')], [false, t('set.soundOff')]].map(([v, label]) =>
+    h('button', { type: 'button', class: on === v ? 'on' : '', 'aria-pressed': on === v,
+      onclick: () => { setSoundEnabled(v); unlockAudio(); store.rerender(); } }, label)));
+  return section(t('set.sound'), seg,
+    on ? h('div', { class: 'row' }, h('small', { class: 'muted' }, t('set.soundTest')),
+      h('button', { class: 'btn', type: 'button', onclick: () => play('ktching', { force: true }) }, '💸 ktching'),
+      h('button', { class: 'btn', type: 'button', onclick: () => play('chime', { force: true }) }, '🔔 chime')) : null,
+    h('small', { class: 'muted' }, t('set.soundHint')));
+}
+
 export function renderSettings(root, app) {
   clear(root);
   root.append(
     languageSection(app),
+    soundSection(),
     childrenSection(),
     reasonsSection('abuse', t('set.abuses'), t('set.noAbuse')),
     reasonsSection('reward', t('set.rewards'), t('set.noReward')),

@@ -1,5 +1,7 @@
 // Page principale : choisir l'enfant, la raison, puis −1€ / +1€.
-import { t } from '../i18n.js';
+import { t, quip } from '../i18n.js';
+import { burst } from '../fx.js';
+import { play, unlockAudio } from '../sound.js';
 import { h, clear, money, moneySigned, amountShort, timeAgo, toast, confirmSheet, avatarEl } from '../ui.js';
 import { store, selectedIds, toggleChild, selectAll, sortedByUsage, monthNet, refresh, parentName, labelOf, canonicalLabel, entryLabel } from '../store.js';
 import { addEntries, deleteEntries } from '../api.js';
@@ -50,15 +52,18 @@ async function apply(sign) {
   const reason = store.reasons.find((r) => r.id === store.reasonId);
   if (sign < 0 && !reason) return toast(t('home.pickReason'));
   const amount = reason ? reason.amount : 1;
+  unlockAudio(); // l'audio doit être débloqué pendant le tap
   const rows = ids.map((child_id) => ({
     child_id, reason_id: reason ? reason.id : null, reason_label: reason ? canonicalLabel(reason) : 'Bonus', amount: sign * amount,
   }));
   try {
     const newIds = await addEntries(rows);
     navigator.vibrate && navigator.vibrate(sign < 0 ? [60, 40, 60] : 40);
+    burst(sign < 0 ? 'minus' : 'plus');
+    play(sign < 0 ? 'ktching' : 'chime');
     store.reasonId = null;
     const names = ids.map((id) => store.children.find((c) => c.id === id)?.name).join(' + ');
-    toast(t('home.toast', { amt: `${sign < 0 ? '−' : '+'}${amountShort(amount)}`, names }), {
+    toast(t('home.toast', { amt: `${sign < 0 ? '−' : '+'}${amountShort(amount)}`, names, quip: quip(sign < 0 ? 'minus' : 'plus') }), {
       actionLabel: t('common.cancel'),
       onAction: async () => { await deleteEntries(newIds); await refresh(); },
     });

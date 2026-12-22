@@ -91,7 +91,7 @@ function pad({ title, subtitle, onPin, extraButtons = [], cancel }) {
   const extra = extraButtons[0] || h('span', {});
   const back = key('⌫', () => { value = value.slice(0, -1); refresh(); }, 'ghost');
   const el = h('div', { class: 'lock-box' },
-    h('div', { class: 'lock-logo' }, '🔒'),
+    h('div', { class: 'lock-logo' }, '🐷'),
     h('h2', {}, title), msg, dots,
     h('div', { class: 'keypad' }, keys, extra, key('0', () => press('0')), back),
     cancel ? h('button', { class: 'btn', type: 'button', onclick: cancel }, t('common.cancel')) : null);

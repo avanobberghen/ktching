@@ -84,7 +84,7 @@ function showAuth(notice) {
       mode === 'up' ? h('small', { class: 'muted' }, t('app.firstAccount')) : null);
     append(view, [
       langSwitch(),
-      h('div', { class: 'hero' }, h('div', { class: 'hero-emoji' }, '🪙'), h('p', { class: 'muted' }, t('app.tagline'))),
+      h('div', { class: 'hero' }, h('div', { class: 'hero-emoji' }, '🤑'), h('p', { class: 'muted' }, t('app.tagline'))),
       notice ? h('p', { class: 'notice' }, notice) : null,
       !configured ? h('p', { class: 'error' }, t('app.notConfigured')) : null,
       form]);

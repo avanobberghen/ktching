@@ -28,7 +28,7 @@ const D = {
     'home.noChildren': 'Aucun enfant pour le moment. Ajoute-les dans Réglages ⚙️.',
     'home.addAbuse': 'Ajouter un abus', 'home.addReward': 'Ajouter une récompense',
     'home.pickChild': 'Choisis au moins un enfant 👆', 'home.pickReason': 'Choisis une raison 👆',
-    'home.toast': '{amt} pour {names}', 'home.history': 'Derniers événements', 'home.delAria': 'Supprimer cet événement',
+    'home.toast': '{amt} pour {names} · {quip}', 'home.history': 'Derniers événements', 'home.delAria': 'Supprimer cet événement',
     'home.delAsk': 'Supprimer « {label} » ({amt}) ?', 'home.empty': 'Rien pour le moment — les enfants sont sages ? 😇',
     'home.abuseQ': 'Quel abus ?', 'home.reward': 'Récompense',
 
@@ -61,6 +61,7 @@ const D = {
     'set.bioOff': 'Désactiver l’empreinte digitale', 'set.bioOn': 'Activer l’empreinte digitale', 'set.bioCancel': 'Activation annulée.',
     'set.changePin': 'Changer le code secret', 'set.pinChanged': 'Code modifié ✅', 'set.lockNow': 'Verrouiller maintenant',
     'set.language': 'Langue',
+    'set.sound': 'Sons', 'set.soundOn': 'Activés', 'set.soundOff': 'Coupés', 'set.soundTest': 'Écouter :', 'set.soundHint': 'Sur iPhone, le bouton silence coupe aussi ces sons.',
 
     'app.tooMany': 'Trop d’essais : reconnecte-toi.', 'app.tagline': 'Les bons comptes font les bons enfants',
     'app.tabIn': 'Connexion', 'app.tabUp': 'Créer un compte', 'app.firstNamePh': 'Ton prénom', 'app.email': 'Email',
@@ -101,7 +102,7 @@ const D = {
     'home.noChildren': 'No children yet. Add them in Settings ⚙️.',
     'home.addAbuse': 'Add an offence', 'home.addReward': 'Add a reward',
     'home.pickChild': 'Pick at least one child 👆', 'home.pickReason': 'Pick a reason 👆',
-    'home.toast': '{amt} for {names}', 'home.history': 'Latest events', 'home.delAria': 'Delete this event',
+    'home.toast': '{amt} for {names} · {quip}', 'home.history': 'Latest events', 'home.delAria': 'Delete this event',
     'home.delAsk': 'Delete "{label}" ({amt})?', 'home.empty': 'Nothing yet — are the kids behaving? 😇',
     'home.abuseQ': 'Which offence?', 'home.reward': 'Reward',
 
@@ -134,6 +135,7 @@ const D = {
     'set.bioOff': 'Disable fingerprint', 'set.bioOn': 'Enable fingerprint', 'set.bioCancel': 'Activation cancelled.',
     'set.changePin': 'Change secret code', 'set.pinChanged': 'Code changed ✅', 'set.lockNow': 'Lock now',
     'set.language': 'Language',
+    'set.sound': 'Sounds', 'set.soundOn': 'On', 'set.soundOff': 'Off', 'set.soundTest': 'Listen:', 'set.soundHint': 'On iPhone, the silent switch also mutes these sounds.',
 
     'app.tooMany': 'Too many attempts: please sign in again.', 'app.tagline': 'Keep count, keep the peace',
     'app.tabIn': 'Sign in', 'app.tabUp': 'Create account', 'app.firstNamePh': 'Your first name', 'app.email': 'Email',
@@ -156,6 +158,19 @@ function detect() {
 }
 let lang = detect();
 document.documentElement.lang = lang;
+
+// Petites phrases rigolotes affichées après chaque action.
+const QUIPS = {
+  fr: {
+    minus: ['Aïe, ça pique le porte-monnaie ! 💸', 'Ça va coûter cher, tout ça…', 'Adieu, petite monnaie 👋', 'La tirelire pleure 😭', 'Cha-ching… dans le mauvais sens !', 'Même la tirelire a honte 🐷'],
+    plus: ['Cha-ching ! 🤑', 'Tu deviens riche (un peu) !', 'La tirelire est contente 🐷', 'Ça, c’est du bon comportement !', 'Direct dans la tirelire 🪙', 'Bravo, champion du monde !'],
+  },
+  en: {
+    minus: ['Ouch, right in the wallet! 💸', 'That’s gonna cost ya…', 'Bye-bye, pocket change 👋', 'The piggy bank is crying 😭', 'Cha-ching… in the wrong direction!', 'Even the piggy bank is ashamed 🐷'],
+    plus: ['Cha-ching! 🤑', 'Look at you, getting rich(ish)!', 'The piggy bank is happy 🐷', 'Now THAT’S good behaviour!', 'Straight into the piggy bank 🪙', 'Champion of the world!'],
+  },
+};
+export const quip = (kind) => { const l = QUIPS[lang][kind]; return l[Math.floor(Math.random() * l.length)]; };
 
 export const LANGS = [['fr', 'FR'], ['en', 'EN']];
 export const getLang = () => lang;
