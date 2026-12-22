@@ -5,6 +5,7 @@ import { t, LANGS, getLang, setLang, locale } from '../i18n.js';
 import { play, unlockAudio, soundEnabled, setSoundEnabled } from '../sound.js';
 import { invite, removeInvite, removeParent } from '../api.js';
 import { childForm, reasonForm, profileForm } from './forms.js';
+import { VERSION, BUILD_DATE } from '../version.js';
 import { hasPin, biometricEnabled, biometricSupported, enableBiometric, disableBiometric, unlockFlow, setupFlow, offerBiometric } from '../lock.js';
 
 const section = (title, ...body) => h('section', { class: 'card' }, h('h2', {}, title), ...body);
@@ -111,5 +112,7 @@ export function renderSettings(root, app) {
     reasonsSection('abuse', t('set.abuses'), t('set.noAbuse')),
     reasonsSection('reward', t('set.rewards'), t('set.noReward')),
     parentsSection(),
-    securitySection(app));
+    securitySection(app),
+    h('p', { class: 'muted small version', style: 'text-align:center;margin:14px 0 4px' },
+      `Vano K'tching! v${VERSION} · ${new Date(BUILD_DATE).toLocaleDateString(locale())}`));
 }
